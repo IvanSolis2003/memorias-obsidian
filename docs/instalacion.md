@@ -207,6 +207,8 @@ Precaución: evita editar la misma nota en el celular y en el computador al mism
 
 El conector permite que tu Claude busque, lea, cree notas (con su carpeta si hace falta), agregue texto al final y reemplace o borre fragmentos de una nota, solo en tu vault. No puede borrar notas completas, renombrarlas ni moverlas. Cada cambio queda como un commit que puedes deshacer en GitHub.
 
+Para que Claude escriba las notas a tu manera, crea en tu vault una nota llamada `reglas-del-vault.md` (en cualquier carpeta) con el formato que quieras usar: propiedades, carpetas, nombres de archivo y enlaces. El conector le pide a Claude leerla antes de crear o editar notas y seguir de ella solo esas indicaciones.
+
 1. En tu GitHub App → **Credentials → Key pairs → Generate a private key**. Se descarga un archivo `.pem`. No lo subas a ningún repositorio ni lo pegues en chats.
 2. En Vercel agrega tres variables más (entorno **Production**):
 

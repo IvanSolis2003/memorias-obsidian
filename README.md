@@ -73,7 +73,7 @@ Desde Conexiones, "Administrar instalación" abre la configuración en GitHub. S
 
 ## Conector de Claude (MCP)
 
-Cada usuario conecta su propio Claude desde Conexiones → pestaña Claude y desde sus chats puede buscar, leer, crear notas (con su carpeta si hace falta), agregar texto al final y reemplazar o borrar fragmentos de una nota, solo en su vault. No hay herramientas para borrar notas completas, renombrarlas ni moverlas; cada cambio queda como un commit que se puede deshacer en GitHub. Los pasos de configuración están en la [guía de instalación](docs/instalacion.md#paso-10-opcional-conectar-tu-claude).
+Cada usuario conecta su propio Claude desde Conexiones → pestaña Claude y desde sus chats puede buscar, leer, crear notas (con su carpeta si hace falta), agregar texto al final y reemplazar o borrar fragmentos de una nota, solo en su vault. No hay herramientas para borrar notas completas, renombrarlas ni moverlas; cada cambio queda como un commit que se puede deshacer en GitHub. Si el vault tiene una nota `reglas-del-vault`, el conector le pide a Claude leerla antes de escribir y seguir solo sus indicaciones de formato, carpetas, nombres y enlaces. Los pasos de configuración están en la [guía de instalación](docs/instalacion.md#paso-10-opcional-conectar-tu-claude).
 
 Cómo funciona:
 
@@ -109,7 +109,7 @@ Las carpetas ocultas (`.obsidian`, `.obsidian-mcp`, `.git`) nunca se leen, se mu
 - Límite de intentos por IP en `login`, `callback`, `authorize`, `register` y `token` (respuesta 429). Es en memoria de cada instancia de Vercel: un freno básico; para un límite estricto conviene sumar una regla de Rate Limiting en el Firewall de Vercel.
 - `/cuenta` permite **Eliminar mi cuenta**: borra en cascada usuario, vault, conexiones de Claude y actividad, y vacía la copia local. No toca el repositorio ni desinstala la GitHub App. `/privacidad` explica qué se guarda y cómo revocar el acceso.
 - `npm test`: pruebas unitarias de los módulos que interpretan el vault (notas, etiquetas, enlaces, rutas, adjuntos, grafo, pestañas, límite de intentos). No usan red ni base de datos y corren en cada PR con GitHub Actions junto con lint y build (`.github/workflows/ci.yml`).
-- `npm run test:mcp`: batería del conector de Claude (90 comprobaciones: OAuth con PKCE, permisos, aislamiento entre usuarios, creación de carpetas, edición y límite de escrituras) contra un GitHub simulado y la base real. Requiere `.env.local` y `npm run build` previo; crea usuarios temporales y los borra al terminar.
+- `npm run test:mcp`: batería del conector de Claude (91 comprobaciones: OAuth con PKCE, permisos, aislamiento entre usuarios, creación de carpetas, edición y límite de escrituras) contra un GitHub simulado y la base real. Requiere `.env.local` y `npm run build` previo; crea usuarios temporales y los borra al terminar.
 - `npm run test:db` comprueba el aislamiento entre usuarios contra la base real.
 
 ## Despliegue en Vercel
