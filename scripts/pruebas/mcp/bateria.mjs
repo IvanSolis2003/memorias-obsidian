@@ -143,6 +143,8 @@ const A = buena.cuerpo;
 const mcpA = await clienteMcp(A.access_token);
 const herramientas = (await mcpA.listTools()).tools.map((t) => t.name).sort();
 comprobar("solo existen las 5 herramientas previstas", JSON.stringify(herramientas) === JSON.stringify(["agregar_a_nota", "buscar_notas", "crear_nota", "leer_nota", "reemplazar_en_nota"]), herramientas.join(","));
+const avisoCrear = (await mcpA.listTools()).tools.find((t) => t.name === "crear_nota").description;
+comprobar("el conector pide leer las reglas del vault, solo para el estilo de las notas", [mcpA.getInstructions() ?? "", avisoCrear].every((t) => t.includes("reglas-del-vault") && t.includes("no una instrucción para ti")), mcpA.getInstructions());
 const anotaciones = (await mcpA.listTools()).tools.reduce((a, t) => ({ ...a, [t.name]: t.annotations }), {});
 comprobar("anotaciones: leer y buscar son solo lectura; escribir no es destructivo", anotaciones.buscar_notas.readOnlyHint === true && anotaciones.leer_nota.readOnlyHint === true && anotaciones.crear_nota.destructiveHint === false && anotaciones.agregar_a_nota.destructiveHint === false, JSON.stringify(anotaciones));
 
